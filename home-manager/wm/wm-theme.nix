@@ -57,6 +57,7 @@ in {
 
   # Cursor setup
   home.pointerCursor = {
+    enable = true;
     name = "catppuccin-mocha-lavender-cursors";
     package = pkgs.catppuccin-cursors.mochaLavender;
     gtk.enable = true;

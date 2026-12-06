@@ -2,6 +2,7 @@
   description = "NIXOS configuration";
 
   inputs = {
+    # self.submodules = true;
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -18,6 +19,7 @@
     };
     nixCats.url = "github:BirdeeHub/nixCats-nvim";
     nix-secrets.url = "github:unnamed-systems/nix-secrets";
+    flake-secrets.url = "/home/tomas/flake/secrets/";
   };
 
   outputs = {
@@ -26,6 +28,7 @@
     home-manager,
     nix-colors,
     nix-secrets,
+    flake-secrets,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -39,7 +42,7 @@
       nixbtw = lib.nixosSystem {
         inherit system pkgs;
         specialArgs = {
-          inherit nix-secrets;
+          inherit nix-secrets flake-secrets;
           root = ./.;
         };
         modules = [

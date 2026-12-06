@@ -1,4 +1,5 @@
 import QtQuick
+
 // import shell.services
 
 // Material Symbols Rounded ligature. The glyph name is the text and the
@@ -8,8 +9,11 @@ Text {
 
     font.family: "Material Symbols Rounded"
     font.weight: 500
-    font.variableAxes: ({ "FILL": fill, "opsz": 20 })
-    color: Theme.onSurfaceVariant
+    font.variableAxes: ({
+            "FILL": fill,
+            "opsz": 20
+        })
+    color: "white"
     verticalAlignment: Text.AlignVCenter
     horizontalAlignment: Text.AlignHCenter
 }

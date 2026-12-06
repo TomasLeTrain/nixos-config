@@ -100,7 +100,6 @@
       # "vt.global_cursor_default=0"
     ];
 
-    initrd.verbose = false;
     consoleLogLevel = 0;
 
     # using systemd boot

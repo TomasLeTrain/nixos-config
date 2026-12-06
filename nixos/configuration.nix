@@ -14,10 +14,15 @@
     ./secrets.nix
   ];
 
-  # nixpkgs.overlays = [
-  #   (final: prev: {
-  #   })
-  # ];
+  nixpkgs.overlays = [
+    (final: prev: {
+      brscan4 = prev.brscan4.overrideAttrs (old: {
+        passthru = {
+          saneBackendNames = ["brother4"];
+        };
+      });
+    })
+  ];
 
   # optimize store sizes
   nix.optimise.automatic = true;
@@ -97,7 +102,7 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # jack.enable = true;
   };
 
   programs.zsh.enable = true;

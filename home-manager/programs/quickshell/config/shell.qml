@@ -66,8 +66,7 @@ ShellRoot {
                 bottom: true
             }
 
-            // implicitWidth: 155
-            implicitWidth: 355
+            implicitWidth: 55
 
             // color: "transparent"
             color: ShellGlobals.colors.bar

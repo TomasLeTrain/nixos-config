@@ -31,15 +31,12 @@
         // {
           cord-nvim = prev.callPackage ./cord-nvim.nix {};
         };
-
-      # logisim-evolution = prev.logisim-evolution.overrideAttrs (old: rec {
-      #   version = "5.0.0";
-      #
-      #   src = prev.fetchurl {
-      #     url = "https://github.com/logisim-evolution/logisim-evolution/releases/download/v${version}/logisim-evolution-${version}-all.jar";
-      #     hash = "sha256-azaOiUdCwEzIOqmDD4abyrAZDt5N9DrW/s24mzojpBw=";
-      #   };
-      # });
+      logisim-evolution = prev.logisim-evolution.overrideAttrs (old: {
+        src = prev.fetchurl {
+          url = "https://github.com/logisim-evolution/logisim-evolution/releases/download/v4.1.0/logisim-evolution-4.1.0-all.jar";
+          hash = "sha256-/mOGoyF6WRvMMRpO2knh9Do4m0md09D29A80T8hfJXc=";
+        };
+      });
     })
   ];
 
