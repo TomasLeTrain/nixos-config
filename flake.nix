@@ -18,7 +18,6 @@
     };
     nixCats.url = "github:BirdeeHub/nixCats-nvim";
     nix-secrets.url = "github:unnamed-systems/nix-secrets";
-    flake-secrets.url = "/home/tomas/flake/secrets/";
   };
 
   outputs = {
@@ -27,7 +26,6 @@
     home-manager,
     nix-colors,
     nix-secrets,
-    flake-secrets,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -41,7 +39,7 @@
       nixbtw = lib.nixosSystem {
         inherit system pkgs;
         specialArgs = {
-          inherit nix-secrets flake-secrets;
+          inherit nix-secrets;
           root = ./.;
         };
         modules = [

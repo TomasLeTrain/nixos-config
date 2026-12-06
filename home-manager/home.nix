@@ -58,6 +58,7 @@
     fira-code-symbols
     mplus-outline-fonts.githubRelease
     dina-font
+    material-symbols
   ];
 
   # fixes tofi cache being invalid

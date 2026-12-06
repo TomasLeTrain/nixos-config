@@ -60,6 +60,8 @@
     ];
   };
 
+  virtualisation.docker.enable = true;
+
   # services.joycond.enable = true;
   # services = {
   #   udev = {

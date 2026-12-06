@@ -66,7 +66,8 @@ ShellRoot {
                 bottom: true
             }
 
-            implicitWidth: 55
+            // implicitWidth: 155
+            implicitWidth: 355
 
             // color: "transparent"
             color: ShellGlobals.colors.bar
@@ -108,7 +109,7 @@ ShellRoot {
 
                     Tray {}
                     // Tray2 {}
-										// Wifi {}
+										Wifi {}
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter

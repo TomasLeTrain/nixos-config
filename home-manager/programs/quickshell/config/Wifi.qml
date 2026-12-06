@@ -6,32 +6,62 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.SystemTray
+import Quickshell.Networking
+// import MaterialIcon
 
 WrapperMouseArea {
     id: root
 
-    Layout.fillWidth: true
+    Layout.alignment: Qt.AlignHCenter
+    // Layout.fillWidth: true
 
-    acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-    hoverEnabled: true
-
-    onClicked: mouse => {
-        if (mouse.button == Qt.LeftButton) {
-            // item.activate();
-        } else if (mouse.button == Qt.MiddleButton) {
-            // item.secondaryActivate();
-        } else if (mouse.button == Qt.RightButton) {
-            // menuAnchor.open();
-        }
-    }
+    // acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+    // hoverEnabled: true
+    //
+    // onClicked: mouse => {
+    //     if (mouse.button == Qt.LeftButton) {
+    //         // item.activate();
+    //     } else if (mouse.button == Qt.MiddleButton) {
+    //         // item.secondaryActivate();
+    //     } else if (mouse.button == Qt.RightButton) {
+    //         // menuAnchor.open();
+    //     }
+    // }
     // onWheel: event => {
     //     event.accepted = true;
     //     const points = event.angleDelta.y / 120;
     //     modelData.scroll(points, false);
     // }
-    Text {
-        color: "white"
-        text: "hello"
+
+    property real wifi_enabled: Networking.wifiEnabled ? 1 : 0
+    Behavior on network_connected {
+        NumberAnimation {
+            duration: 100
+        }
+    }
+
+    property real network_connected: Networking.connectivity == 4 ? 1 : 0
+    Behavior on network_connected {
+        NumberAnimation {
+            duration: 100
+        }
+    }
+
+    property color wifiEnabledColor: ShellGlobals.interpolateColors(wifi_enabled, ShellGlobals.colors.red.lighter(1.5), ShellGlobals.colors.red)
+
+    property color activeColor: ShellGlobals.interpolateColors(network_connected, wifiEnabledColor, ShellGlobals.colors.fg)
+
+    // Text {
+    //     color: activeColor
+    //     // Layout.alignment: Qt.AlignHCenter
+    //     // text: Networking.devices.values[0].toString()
+    //     font.pointSize: 15
+    //     // text: Networking.wifiEnabled ? "" : ""
+    //     text:
+    // }
+    MaterialIcon {
+        text: "network_wifi"
+				font.pixelSize: 13
     }
 
     // IconImage {
