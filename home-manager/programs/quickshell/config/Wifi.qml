@@ -22,19 +22,9 @@ WrapperMouseArea {
 
     property color activeColor: ShellGlobals.interpolateColors(network_connected, ShellGlobals.colors.red, ShellGlobals.colors.fg)
 
-    // Text {
-    //     property real fill: 0
-    //     font.family: "Material Symbols Rounded"
-    //     color: root.activeColor
-    //     // Layout.alignment: Qt.AlignHCenter
-    //     // font.pointSize: 12
-    //     // text: Networking.wifiEnabled ? "" : "! !"
-    //     font.pixelSize: 13
-    //     text: "signal_wifi_0_bar"
-    // }
-
     MaterialIcon {
-        text: "signal_wifi_0_bar"
-        font.pixelSize: 13
+        color: root.activeColor
+        text: Networking.wifiEnabled ? (Networking.connectivity == 4 ? "signal_wifi_4_bar" : "signal_wifi_0_bar") : "wifi_off"
+        font.pixelSize: 20
     }
 }

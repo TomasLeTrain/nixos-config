@@ -9,6 +9,8 @@
     gparted
     networkmanagerapplet
 
+		kitty
+
     # picture stuff
     drawing
     sxiv
