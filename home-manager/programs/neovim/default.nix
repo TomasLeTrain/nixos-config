@@ -109,6 +109,7 @@ in {
               url = "https://github.com/vague2k/vague.nvim";
               rev = "42cc3077dd12e4287cdf2d07ed743046740950e8";
             }))
+            mini-icons
             oil-nvim
 
             vim-wakatime

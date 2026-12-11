@@ -18,6 +18,8 @@ require("vague").setup(
 
 vim.cmd.colorscheme('vague')
 
+-- must load mini icons before oil / not lazily?
+require('mini.icons').setup()
 require("oil").setup()
 map({ "n", "x" }, "<leader>e", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 
@@ -140,7 +142,6 @@ require('lze').load {
 		event = "DeferredUIEnter",
 		after = function(plugin)
 			require('mini.pairs').setup()
-			require('mini.icons').setup()
 			require('mini.ai').setup()
 
 			require('mini.pick').setup(
